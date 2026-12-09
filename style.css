@@ -1,0 +1,219 @@
+/* ============================================================
+   サポートページ 共通デザイン（index.html と privacy.html で共通）
+
+   ★色を変えるときは、下の「--accent」と「--accent-dark」だけを変えます。
+     例）緑にする場合：--accent: #2f7d4f; --accent-dark: #25653f;
+     文字が読みにくくならないよう、濃いめの色を選んでください。
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+  --accent: #2463a2;       /* ★イメージカラー（ボタン・リンクの色） */
+  --accent-dark: #1c5188;  /* ★ボタンを押したときの色（--accent より少し濃い色） */
+  --text: #1d1d1f;
+  --sub: #595960;
+  --line: #e5e5e9;
+  --surface: #f5f5f7;
+}
+
+/* ---------- 全体 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+img { max-width: 100%; height: auto; }
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+}
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 2;
+  padding: 8px 16px;
+  background: #fff;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* ---------- 上の部分（アイコン・アプリ名） ---------- */
+.hero { padding: 48px 0 32px; }
+.app-icon {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 0 20px;
+  border-radius: 22%;
+  border: 1px solid var(--line);
+}
+.eyebrow { margin: 0 0 6px; color: var(--sub); font-size: 13px; font-weight: 600; letter-spacing: .1em; }
+h1 { margin: 0; font-size: 40px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+.lead { margin: 14px 0 18px; color: var(--sub); font-size: 18px; }
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 13px;
+}
+
+/* ---------- もくじ ---------- */
+.toc { padding: 20px 24px; border-radius: 20px; background: var(--surface); }
+.toc h2 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0; }
+.toc ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none; }
+.toc a { display: block; min-height: 44px; padding: 9px 0; color: var(--text); font-size: 14px; text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+/* ---------- 各項目 ---------- */
+main > section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.5; font-weight: 650; }
+h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.6; font-weight: 650; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.sub { color: var(--sub); }
+.small { font-size: 14px; }
+
+/* 主な機能 */
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; margin: 0; padding: 0; list-style: none; }
+.features p { margin: 0; color: var(--sub); font-size: 14px; }
+
+/* 使い方などの手順（番号つき） */
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; margin-bottom: 24px; padding-left: 44px; counter-increment: step; }
+.steps li:last-child { margin-bottom: 0; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+}
+.steps p { color: var(--sub); font-size: 14px; }
+.note { margin-top: 24px; padding: 16px 20px; border-radius: 14px; background: var(--surface); color: var(--sub); font-size: 14px; }
+
+/* よくある質問（タップで開く・閉じる。JavaScriptは使っていません） */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 0; }
+.faq summary {
+  position: relative;
+  padding: 18px 36px 18px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 16px;
+  color: var(--sub);
+  font-size: 20px;
+  font-weight: 400;
+}
+.faq details[open] summary::after { content: "−"; }
+.faq .answer { padding: 0 8px 20px 0; color: var(--sub); font-size: 14px; }
+
+/* お問い合わせ */
+.contact-box { padding: 28px 24px; border-radius: 20px; background: var(--surface); text-align: center; }
+.contact-box p { color: var(--sub); font-size: 14px; }
+.mail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  max-width: 100%;
+  margin: 4px 0 16px;
+  padding: 12px 28px;
+  border-radius: 100px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.mail-button:hover, .mail-button:active { background: var(--accent-dark); }
+.mail-address { margin: 0 0 12px; font-size: 14px; }
+.contact-box .mail-note { margin: 0; font-size: 12px; }
+.provider { margin: 24px 0 0; font-size: 14px; color: var(--sub); }
+.provider dt { font-weight: 650; color: var(--text); }
+.provider dd { margin: 0 0 8px; }
+
+/* 更新情報 */
+.release { padding: 20px 24px; border: 1px solid var(--line); border-radius: 18px; }
+.release + .release { margin-top: 16px; }
+.release ul { margin: 8px 0 0; padding-left: 20px; color: var(--sub); font-size: 14px; }
+
+/* プライバシーポリシーへの案内 */
+.link-card {
+  display: block;
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link-card::after { content: " →"; color: var(--accent); }
+.link-card:hover { border-color: var(--accent); }
+
+/* ---------- プライバシーポリシーのページ ---------- */
+.policy { padding: 8px 0 40px; border-bottom: 1px solid var(--line); }
+.policy .updated { margin: -8px 0 24px; color: var(--sub); font-size: 13px; }
+.policy h2 { margin-top: 32px; font-size: 18px; }
+.policy h2:first-of-type { margin-top: 0; }
+.policy p, .policy li { color: var(--sub); font-size: 15px; }
+.policy ul, .policy ol { margin: 0 0 16px; padding-left: 1.4em; }
+.back-link { display: inline-block; margin: 0 0 8px; padding: 8px 0; font-size: 14px; }
+
+/* ---------- 下の部分 ---------- */
+footer { padding: 28px 0 max(32px, env(safe-area-inset-bottom)); color: var(--sub); font-size: 12px; }
+footer nav a { display: inline-block; margin: 8px 16px 0 0; padding: 8px 0; color: var(--sub); }
+
+/* ---------- スマートフォン（画面の幅が狭いとき） ---------- */
+@media (max-width: 480px) {
+  .page { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .hero { padding-top: 36px; }
+  .app-icon { width: 72px; height: 72px; }
+  h1 { font-size: 32px; }
+  .lead { font-size: 16px; }
+  h2 { font-size: 22px; }
+  .features { grid-template-columns: 1fr; gap: 20px; }
+  .toc { padding: 18px 20px; }
+  .toc ul { column-gap: 12px; }
+  .contact-box { padding: 24px 18px; }
+}
+
+/* ---------- 印刷するとき ---------- */
+@media print {
+  .skip-link, .toc { display: none; }
+}
